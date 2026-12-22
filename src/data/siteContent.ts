@@ -1,11 +1,20 @@
+import heroCarpetImg from '../assets/images/hero_carpet_steam_1797953325757.jpg';
+import heroSofaImg from '../assets/images/hero_sofa_upholstery_1797953324675.jpg';
+import heroTruckMountImg from '../assets/images/hero_truck_mount_1797953325236.jpg';
+import serviceCrbImg from '../assets/images/service_crb_agitation_1797953324660.jpg';
+import serviceRugImg from '../assets/images/service_rug_restoration_1797953325662.jpg';
+
+const withBase = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const BRAND_ASSETS = {
-  logoMark: '/assets/aistudio/ssc-mobile_fecb52f4.jpg',
-  logoBanner: '/assets/aistudio/ssc-mobile_b0849455.webp',
-  heroCarpet: '/src/assets/images/hero_carpet_steam_1797953325757.jpg',
-  heroSofa: '/src/assets/images/hero_sofa_upholstery_1797953324675.jpg',
-  heroTruckMount: '/src/assets/images/hero_truck_mount_1797953325236.jpg',
-  serviceCrb: '/src/assets/images/service_crb_agitation_1797953324660.jpg',
-  serviceRug: '/src/assets/images/service_rug_restoration_1797953325662.jpg',
+  logoMark: withBase('assets/aistudio/ssc-mobile_fecb52f4.jpg'),
+  logoBanner: withBase('assets/aistudio/ssc-mobile_b0849455.webp'),
+  heroCarpet: heroCarpetImg,
+  heroSofa: heroSofaImg,
+  heroTruckMount: heroTruckMountImg,
+  serviceCrb: serviceCrbImg,
+  serviceRug: serviceRugImg,
 } as const;
 
 export const CONTACT_INFO = {
