@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  /* Exact Super Steam Clean logo palette (turquoise teal + charcoal slate) */
+  --color-logo-teal: #1db5be;
+  --color-logo-teal-mid: #149ca5;
+  --color-logo-teal-deep: #0f8089;
+  --color-logo-teal-dark: #0c6970;
+  --color-logo-slate: #5c6e73;
+  --color-logo-slate-dark: #455459;
+  --color-logo-slate-deep: #2a3539;
+  --color-brand-50: #edfafa;
+  --color-brand-100: #d1f2f4;
+  --color-brand-500: #1db5be;
+  --color-brand-600: #0f8089;
+  --color-brand-700: #0c6970;
+  --color-brand-800: #0b555b;
+  --color-brand-900: #1d2d31;
+  --color-ink-950: #243034;
+  --color-ink-900: #455459;
+  --color-ink-700: #5c6e73;
+  --color-ink-600: #607278;
+  --color-surface-50: #f4f8f9;
+  --color-surface-100: #e9f1f2;
+  --color-line-200: #d6e2e4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 80px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes kenburns-subtle {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-up-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-subtle 7.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progress-fill 6.5s linear forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-progress-fill,
+  .animate-fade-up {
+    animation: none !important;
+  }
+
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
